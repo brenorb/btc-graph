@@ -414,7 +414,7 @@ Security (62 concepts)
 
 Wallets (49 concepts)
 - Address Types: Legacy, SegWit, and modern output encoding differences.
-- Air-Gapped Signing: Signing workflow that keeps private keys on an offline device while moving unsigned and signed payloads between systems.
+- Air-Gapped Signing: An online wallet prepares an unsigned transaction. A dedicated offline device checks and signs it, then returns the signatures for broadcast. Signing keys stay offline. A hardware wallet and an offline phone rely on different hardware, firmware or operating systems, and signing software.
 - Backups and Recovery: Recovery drills, inheritance planning, and backup hygiene.
 - BIP32 Hierarchical Deterministic Keys: Tree-based key derivation model enabling deterministic wallet structures and account separation.
 - BIP39 Mnemonics: Mnemonic seed format and entropy/checksum model used by many wallet backups.

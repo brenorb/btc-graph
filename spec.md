@@ -118,6 +118,7 @@ Each node should minimally support:
 - `title`
 - `description` (short)
 - `prerequisites` (array of node ids)
+- Optional `related` links appear in the detail panel and static info page. These one-way links do not affect prerequisites, dependents, gaps, or graph layout.
 - `resources` (curated list)
 - `estimated_time`
 - `tags` (optional)

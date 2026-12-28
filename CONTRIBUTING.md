@@ -35,6 +35,10 @@ Required fields per file in `content/nodes/*.json`:
 - `resources`
 - `estimatedTime`
 
+Use an optional `related` array for other topics worth exploring. List each
+existing node ID once. Exclude the current node and its direct prerequisites.
+Related topics do not count as gaps in a learner’s progress.
+
 Resource fields:
 - `type`
 - `title`
