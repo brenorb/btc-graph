@@ -14,6 +14,7 @@ export interface GraphNode {
   description: string;
   category: string;
   prerequisites: string[];
+  related?: string[];
   resources: NodeResource[];
   estimatedTime: string;
   tags?: string[];

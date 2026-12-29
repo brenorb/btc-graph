@@ -188,7 +188,7 @@ function renderResourceList(resources) {
     .join("");
 }
 
-function renderNodeInfoPage(node, prerequisites, dependents) {
+function renderNodeInfoPage(node, prerequisites, dependents, related) {
   const pageTitle = `${node.title} | ${SITE_NAME}`;
   const description = buildNodeDescription(node);
   const canonicalUrl = buildNodePageUrl(node.id);
@@ -271,6 +271,8 @@ function renderNodeInfoPage(node, prerequisites, dependents) {
       <h2>Direct dependents (${dependents.length})</h2>
       <ul>${renderNodeList(dependents, node.id)}</ul>
 
+      ${related.length ? `<h2>Related topics (${related.length})</h2>
+      <ul>${renderNodeList(related, node.id)}</ul>` : ""}
       <p class="meta">Canonical site description: ${escapeHtml(SITE_DESCRIPTION)}</p>
     </main>
     ${buildResourceUrlResolverScript()}
@@ -291,13 +293,14 @@ export function writeNodeInfoPages(graph, outputDir) {
       .map((id) => nodesById.get(id))
       .filter(Boolean)
       .sort((left, right) => left.title.localeCompare(right.title));
+    const related = (node.related ?? []).map((id) => nodesById.get(id)).filter(Boolean);
     const dependents = dependentsById.get(node.id) ?? [];
     const nodeOutputDir = path.join(outputDir, node.id, "info");
 
     fs.mkdirSync(nodeOutputDir, { recursive: true });
     fs.writeFileSync(
       path.join(nodeOutputDir, "index.html"),
-      renderNodeInfoPage(node, prerequisites, dependents),
+      renderNodeInfoPage(node, prerequisites, dependents, related),
     );
   }
 }
