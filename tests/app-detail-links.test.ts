@@ -38,6 +38,7 @@ const sampleData = {
       title: "Proof of Work",
       category: "Protocol & Consensus",
       description: "Consensus via hashing.",
+      related: ["mining.chips"],
       estimatedTime: "30m",
       prerequisites: [
         "fundamentals.hash-functions",
@@ -54,6 +55,15 @@ const sampleData = {
           },
         },
       ],
+    },
+    {
+      id: "mining.chips",
+      title: "Chip design",
+      description: "Building mining hardware.",
+      category: "Mining",
+      estimatedTime: "20m",
+      prerequisites: [],
+      resources: [],
     },
     {
       id: "mining.asics",
@@ -255,6 +265,9 @@ describe("node detail links", () => {
     );
 
     expect(detail?.textContent).toContain("Dependents:");
+    expect(detail?.textContent).toContain("Related topics: Chip design");
+    expect(detail?.querySelector('a[data-node-link-id="mining.chips"]')?.getAttribute("href"))
+      .toContain("?selected=mining.chips");
     expect(detail?.textContent).not.toContain("Post-requisites");
     expect(dependentLink?.getAttribute("href")).toContain("?selected=mining.asics");
     expect(dependentLink?.textContent).toContain("ASICs");

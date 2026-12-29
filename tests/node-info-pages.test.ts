@@ -31,6 +31,7 @@ describe("writeNodeInfoPages", () => {
           id: "fundamentals.modular-arithmetic",
           title: "Modular Arithmetic",
           description: "Arithmetic over a modulus.",
+          related: ["fundamentals.digital-signatures"],
           category: "Fundamentals",
           prerequisites: [],
           resources: [],
@@ -67,6 +68,10 @@ describe("writeNodeInfoPages", () => {
       ],
     }, outputDir);
 
+    const basics = fs.readFileSync(path.join(outputDir, "fundamentals.modular-arithmetic", "info", "index.html"), "utf8");
+    expect(basics).toContain("Related topics (1)");
+    expect(basics).toContain("../../fundamentals.digital-signatures/info/");
+    expect(basics).toContain("Direct prerequisites (0)");
     const ecdsaInfoPath = path.join(outputDir, "fundamentals.ecdsa", "info", "index.html");
     expect(fs.existsSync(ecdsaInfoPath)).toBe(true);
 

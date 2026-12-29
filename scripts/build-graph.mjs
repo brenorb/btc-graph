@@ -101,6 +101,19 @@ function validate(nodes) {
     const prerequisites = Array.isArray(node.prerequisites)
       ? node.prerequisites
       : [];
+    if (node.related !== undefined) {
+      const seen = new Set([node.id, ...prerequisites]);
+      if (!Array.isArray(node.related)) {
+        errors.push(`Invalid related topics for "${node.id}"`);
+      } else {
+        for (const id of node.related) {
+          if (!byId.has(id) || seen.has(id)) {
+            errors.push(`Invalid related topic "${id}" for "${node.id}"`);
+          }
+          seen.add(id);
+        }
+      }
+    }
     for (const prerequisite of prerequisites) {
       if (!byId.has(prerequisite)) {
         errors.push(`Unknown prerequisite ${prerequisite} in node ${node.id}`);
