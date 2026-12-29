@@ -1,7 +1,7 @@
 {
   "id": "extension.cross-chain-bridges",
   "title": "Cross-Chain Bridges",
-  "description": "Cross-chain bridges move or represent assets between Bitcoin and other networks using custodians, federations, multisig committees, light-client proofs, or cryptographic verification. Their security depends on the bridge mechanism rather than Bitcoin alone.",
+  "description": "Cross-chain bridges move or represent assets between Bitcoin and other networks using custodians, federations, multisig committees, light-client proofs, or cryptographic verification. Each design adds its own trust assumptions. Suppose an Ethereum deposit is final and a swap service says “completed” but gives no Bitcoin transaction ID. What can you verify? The deposit proves only the source step. To verify native BTC delivery, find the Bitcoin transaction, match the output script and amount to the intended payment, and check its confirmations. A wrapped token balance on another chain cannot prove BTC delivery.",
   "category": "Extension Systems",
   "prerequisites": [
     "extension.sidechains"
