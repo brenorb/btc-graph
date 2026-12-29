@@ -24,6 +24,11 @@ npm test                # core logic tests
 npm run build           # production build
 ```
 
+CI checks resource links while installing dependencies and validating the site.
+The link checker reads source JSON with Node built-ins only. CI generates the
+graph once before `test:unit` and `build:site`. For local use, `npm test` and
+`npm run build` each regenerate it automatically.
+
 ## Content model
 
 - Source of truth: `content/nodes/*.json` (one file per concept)

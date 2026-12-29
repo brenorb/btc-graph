@@ -21,17 +21,15 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Validate content graph
-        run: npm run build:data
-
-      - name: Run tests
-        run: npm test
-
-      - name: Check resource links
-        run: npm run check:links
-
-      - name: Build site
-        run: npm run build
+      # The link checker uses Node built-ins and source JSON only.
+      # Keep both paths mandatory and generate the graph once for tests and Vite.
+      - parallel:
+          - name: Check resource links
+            run: npm run check:links
+          - name: Validate graph, run tests and build site
+            shell: bash
+            run: |
+              npm ci
+              npm run build:data
+              npm run test:unit
+              npm run build:site
