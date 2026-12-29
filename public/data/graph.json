@@ -39,11 +39,13 @@
     {
       "id": "custody.air-gapped-signing",
       "title": "Air-Gapped Signing",
-      "description": "Signing workflow that keeps private keys on an offline device while moving unsigned and signed payloads between systems.",
+      "description": "An online wallet prepares an unsigned transaction. A dedicated offline device checks and signs it, then returns the signatures for broadcast. Signing keys stay offline. A hardware wallet and an offline phone rely on different hardware, firmware or operating systems, and signing software.",
       "category": "Wallets",
       "prerequisites": [
         "custody.psbt",
-        "custody.watch-only-wallets",
+        "custody.watch-only-wallets"
+      ],
+      "related": [
         "custody.hardware-wallets"
       ],
       "resources": [
@@ -3115,9 +3117,9 @@
         },
         {
           "type": "article",
-          "title": "What Is Hyperinflation? (St. Louis Fed)",
-          "url": "https://www.stlouisfed.org/open-vault/2022/july/what-is-hyperinflation",
-          "notes": "Policy-oriented overview with historical examples and definitions."
+          "title": "Money and Inflation: A Functional Relationship (St. Louis Fed)",
+          "url": "https://www.stlouisfed.org/publications/page-one-economics/2013/03/01/money-and-inflation-a-functional-relationship",
+          "notes": "The Zimbabwe case shows how rapid price increases can undermine everyday use of a currency."
         },
         {
           "type": "book",
