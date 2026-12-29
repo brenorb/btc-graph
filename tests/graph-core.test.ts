@@ -133,6 +133,25 @@ describe("validateGraphData", () => {
     ).toBe(true);
   });
 
+  it("allows mutual related topics without adding gaps or prerequisite cycles", () => {
+    const data = sampleData();
+    const [left, right] = data.nodes;
+    left!.related = [right!.id];
+    right!.related = [left!.id];
+    expect(validateGraphData(data).valid).toBe(true);
+    expect(detectGaps(data, {}, left!.id)).toEqual([]);
+  });
+
+  it("rejects unknown, repeated, self and required topics as related links", () => {
+    const data = sampleData();
+    const node = data.nodes[2]!;
+    const other = data.nodes[1]!.id;
+    for (const related of [["missing"], [other, other], [node.id], node.prerequisites]) {
+      node.related = related;
+      expect(validateGraphData(data).errors.join(" ")).toMatch(/related/i);
+    }
+  });
+
   it("rejects unknown prerequisites", () => {
     const data = sampleData();
     data.nodes[0].prerequisites = ["does-not-exist"];

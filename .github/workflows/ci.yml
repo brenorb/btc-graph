@@ -24,8 +24,12 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Lint, typecheck, test, validate links and build
-        run: npm run check
+      # Use both parts of npm run check. Links need only source JSON and Node.
+      - parallel:
+          - name: Check resource links
+            run: npm run check:links
+          - name: Lint, typecheck, validate graph, test and build
+            shell: bash
+            run: |
+              npm ci
+              npm run check:site

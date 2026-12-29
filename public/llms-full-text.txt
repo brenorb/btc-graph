@@ -73,7 +73,7 @@ Extension Systems (73 concepts)
 - Coinswaps: Coinswaps exchange control of UTXOs between parties without creating obvious on-chain links. They aim to improve privacy beyond straightforward CoinJoin heuristics.
 - Commitment Output Scripts: Lightning commitment transactions pay balances through distinct to_local and to_remote output scripts. The to_local branch uses a revocable CSV-delayed script, while the to_remote branch captures the immediately spendable counterparty output, including the modern static_remotekey pattern.
 - Congestion-Control Trees: Congestion-control trees pre-structure exits so many users can settle efficiently during fee spikes. They prioritize predictable emergency paths over flexible ad hoc spending.
-- Cross-Chain Bridges: Cross-chain bridges move or represent assets between Bitcoin and other networks using custodians, federations, multisig committees, light-client proofs, or cryptographic verification. Their security depends on the bridge mechanism rather than Bitcoin alone.
+- Cross-Chain Bridges: Cross-chain bridges move or represent assets between Bitcoin and other networks using custodians, federations, multisig committees, light-client proofs, or cryptographic verification. Each design adds its own trust assumptions. Suppose an Ethereum deposit is final and a swap service says “completed” but gives no Bitcoin transaction ID. What can you verify? The deposit proves only the source step. To verify native BTC delivery, find the Bitcoin transaction, match the output script and amount to the intended payment, and check its confirmations. A wrapped token balance on another chain cannot prove BTC delivery.
 - Cube: Cube is a Bitcoin-native Layer 2 and virtual machine for trustless smart-contract execution. It combines ZKTLCs, timeout-tree exits, and Bitcoin data availability so users can retain unilateral control without a trusted custodian.
 - Discreet Log Contracts (DLCs): DLCs settle oracle-based outcomes using signature-based cryptographic tricks instead of on-chain scripting branches. They provide private, efficient contract settlement with clear oracle assumptions.
 - Drivechains: Drivechains are a sidechain design that uses blind merged mining and a miner-mediated withdrawal mechanism to move value between Bitcoin and an auxiliary chain. The design trades federation trust for miner governance and new consensus assumptions.
@@ -348,7 +348,7 @@ Protocol & Consensus (95 concepts)
 - What Is a Protocol?: A protocol is a shared rule set that independent participants follow to coordinate behavior without central control. Bitcoin works as a monetary protocol because nodes enforce rules the same way.
 - X-Only Public Keys: X-only public keys encode only the x coordinate of a secp256k1 point and restrict valid keys to one y-coordinate parity choice. Taproot and Schnorr use this 32-byte form to simplify key handling and reduce witness size.
 
-Security (62 concepts)
+Security (63 concepts)
 - Address Reuse: How reuse harms financial privacy and graph analysis resistance.
 - Adversarial Thinking: Adversarial thinking models how rational and irrational attackers can exploit protocol and implementation edges. It is essential for reviewing Bitcoin changes before deployment.
 - AML/KYC and Sanctions Tradeoffs: Compliance controls can reduce some abuse vectors while increasing surveillance and exclusion risks. The tradeoff analysis should separate legal requirements, policy goals, and technical limits.
@@ -365,6 +365,7 @@ Security (62 concepts)
 - Commitment Schemes: Commitment schemes let someone bind to a value now and reveal it later. Bitcoin and adjacent cryptographic systems use commitments to anchor later verification without exposing all underlying data upfront.
 - Common-Input Ownership Heuristic: Heuristic that clusters addresses by assuming inputs in one transaction are controlled by the same entity.
 - Cryptographic Entropy: Entropy measures how unpredictable a secret or random value is to an attacker. Cryptographic security depends on the entropy actually present in key material, not on whether its output merely looks random.
+- Cryptographic Hash Functions: Hash functions deterministically compress arbitrary inputs into fixed-size digests. Bitcoin relies on preimage, second-preimage, and collision resistance for identifiers, commitments, and proof-of-work.
 - Cyclic Groups: Cyclic groups model repeated application of an operation from a generator and are the algebraic setting for many Bitcoin cryptographic constructions. They define why private scalars can map to public points in a structured way.
 - Dandelion Transaction Propagation: Dandelion-style relay separates diffusion phases to reduce origin-linkability. It is a network-level privacy strategy with deployment and adversarial-model tradeoffs.
 - Diffie-Hellman Key Exchange: Diffie-Hellman lets two parties derive a shared secret over a public channel using group exponentiation. In Bitcoin systems, elliptic-curve variants appear in encrypted transport and protocol design patterns.
@@ -378,7 +379,6 @@ Security (62 concepts)
 - Fermat's Little Theorem: Fermat's little theorem is used to reason about inverses in prime fields used by Bitcoin cryptography. It helps explain why modular inversion works for non-zero elements.
 - Finite Fields: Finite fields define the arithmetic space where Bitcoin elliptic-curve operations occur. Prime-field constraints make key operations deterministic and secure.
 - Fungibility: Fungibility means each unit is equally acceptable regardless of its transaction history. Weak fungibility raises censorship and surveillance risk even when base-layer ownership remains valid.
-- Hash Functions: Hash functions deterministically compress arbitrary inputs into fixed-size digests. Bitcoin relies on preimage, second-preimage, and collision resistance for identifiers, commitments, and proof-of-work.
 - Interactive Proofs: Interactive proofs model verification as a dialogue between a prover and a verifier. They matter because many zero-knowledge protocols start from this challenge-response structure before later non-interactive variants compress the interaction.
 - KYC and Privacy Tradeoffs: Identity linkage risks and mitigation strategies.
 - Lamport Signatures: Lamport signatures are one-time digital signatures built only from hash functions. They trade large keys and single-use semantics for simple security assumptions, which is why they remain a useful starting point for understanding hash-based and post-quantum signature families.
@@ -388,6 +388,7 @@ Security (62 concepts)
 - Modular Inverse: Modular inversion is required in Bitcoin signature equations for both key and nonce terms. Understanding inversion clarifies why bad nonce handling can leak private keys.
 - Network Privacy (Tor): Reducing IP-level linkage when interacting with Bitcoin nodes.
 - Nonce Reuse Attack: Reusing the same Schnorr nonce across different signatures lets observers solve for the signer private key from public signature data. It is a narrow signing failure mode that explains why nonce generation hygiene matters in wallets and multisig protocols.
+- One-Way Functions: Functions that are efficient to evaluate but computationally hard to invert on typical outputs. Hash preimage resistance and discrete-logarithm hardness are distinct examples of this shared cryptographic idea; neither problem is a prerequisite for the other.
 - OP_VAULT Proposal: OP_VAULT proposes native covenant support for delayed recovery and theft mitigation flows. It is designed to make vault policies safer and simpler to deploy.
 - PayJoin (P2EP): Interactive transaction protocol that breaks common-input ownership heuristics.
 - Protocol Neutrality: Protocol neutrality means consensus and relay rules should avoid embedding special treatment for particular users or outcomes. Neutral rule design is a core part of Bitcoin’s credible fairness.
@@ -412,9 +413,9 @@ Security (62 concepts)
 - zk-SNARKs: zk-SNARKs are succinct non-interactive zero-knowledge proofs that usually optimize for very small proofs and fast verification. They are useful to understand when evaluating privacy systems, proof aggregation, and trusted-setup tradeoffs.
 - zk-STARKs: zk-STARKs are transparent zero-knowledge proofs that avoid trusted setup and lean on hash-based commitments. They matter when comparing proof systems for scalability, auditability, and post-quantum assumptions.
 
-Wallets (49 concepts)
+Wallets (50 concepts)
 - Address Types: Legacy, SegWit, and modern output encoding differences.
-- Air-Gapped Signing: Signing workflow that keeps private keys on an offline device while moving unsigned and signed payloads between systems.
+- Air-Gapped Signing: An online wallet prepares an unsigned transaction. A dedicated offline device checks and signs it, then returns the signatures for broadcast. Signing keys stay offline. A hardware wallet and an offline phone rely on different hardware, firmware or operating systems, and signing software.
 - Backups and Recovery: Recovery drills, inheritance planning, and backup hygiene.
 - BIP32 Hierarchical Deterministic Keys: Tree-based key derivation model enabling deterministic wallet structures and account separation.
 - BIP39 Mnemonics: Mnemonic seed format and entropy/checksum model used by many wallet backups.
@@ -430,6 +431,7 @@ Wallets (49 concepts)
 - Descriptor Wallet Policies: Descriptor wallet policies define a wallet as a descriptor template plus key information items, making account structure portable across software and hardware signers. They standardize how external signers can register, verify, and later derive the same wallet without relying on custom wallet-specific side data.
 - Descriptors in PSBTs: Descriptors in PSBTs let coordinators and signers exchange script-template information alongside transaction data instead of relying on custom wallet metadata. They make it easier for different tools to reason about the same inputs, outputs, and signing responsibilities from a shared descriptor view.
 - Deterministic Multisig Key Sorting: The BIP 67 convention for sorting compressed public keys before constructing a multisig redeem script, so independent wallets derive the same script and address from the same signer set.
+- DuraShare: A BIP39 threshold-backup specification using Shamir sharing over GF(2053), with offline software and a manual fallback. Its per-share audit checks geographically distributed backup artifacts before recovery without reconstructing the mnemonic.
 - Extended Keys (XPUB/XPRV): Extended keys package a BIP32 key together with its chain code so a wallet can derive an entire branch of child keys from one exported value. An xprv can derive both child private and public keys, while an xpub can derive only child public keys for watch-only or address-generation workflows.
 - External Entropy: External entropy lets a person contribute independent randomness to wallet seed generation instead of relying only on a device's internal generator. Dice, cards, coins, and other physical methods can work when their outcomes are unbiased, kept secret, counted correctly, and converted into key material without mistakes.
 - fundrawtransaction RPC: RPC for coin selection and fee funding of partially constructed transactions.

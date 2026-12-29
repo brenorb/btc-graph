@@ -39,11 +39,13 @@
     {
       "id": "custody.air-gapped-signing",
       "title": "Air-Gapped Signing",
-      "description": "Signing workflow that keeps private keys on an offline device while moving unsigned and signed payloads between systems.",
+      "description": "An online wallet prepares an unsigned transaction. A dedicated offline device checks and signs it, then returns the signatures for broadcast. Signing keys stay offline. A hardware wallet and an offline phone rely on different hardware, firmware or operating systems, and signing software.",
       "category": "Wallets",
       "prerequisites": [
         "custody.psbt",
-        "custody.watch-only-wallets",
+        "custody.watch-only-wallets"
+      ],
+      "related": [
         "custody.hardware-wallets"
       ],
       "resources": [
@@ -417,6 +419,36 @@
       ]
     },
     {
+      "id": "custody.durashare",
+      "title": "DuraShare",
+      "description": "A BIP39 threshold-backup specification using Shamir sharing over GF(2053), with offline software and a manual fallback. Its per-share audit checks geographically distributed backup artifacts before recovery without reconstructing the mnemonic.",
+      "category": "Wallets",
+      "prerequisites": [
+        "custody.shamirs-secret-sharing",
+        "dev.bip39"
+      ],
+      "resources": [
+        {
+          "type": "article",
+          "title": "DuraShare Specification and Reference Implementations",
+          "url": "https://github.com/GRIFORTIS/durashare",
+          "notes": "Primary protocol, manual/software specifications, and test vectors. The project states that reference implementations have not been independently audited and should not be used with real funds. The BIP39 passphrase requires a separate backup."
+        }
+      ],
+      "estimatedTime": "45m",
+      "tags": [
+        "backups",
+        "threshold",
+        "recovery",
+        "experimental"
+      ],
+      "aliases": [
+        "DuraShare",
+        "BIP39-native threshold backup",
+        "per-share audit"
+      ]
+    },
+    {
       "id": "custody.external-entropy",
       "title": "External Entropy",
       "description": "External entropy lets a person contribute independent randomness to wallet seed generation instead of relying only on a device's internal generator. Dice, cards, coins, and other physical methods can work when their outcomes are unbiased, kept secret, counted correctly, and converted into key material without mistakes.",
@@ -601,7 +633,13 @@
       ],
       "resources": [
         {
-          "type": "article",
+          "type": "book",
+          "title": "Cryptoasset Inheritance Planning: A Simple Guide for Owners",
+          "url": "https://amzn.to/40uBk7z",
+          "notes": "Pamela Morgan’s practical guide to preparing an access plan for heirs and testing recoverability."
+        },
+        {
+          "type": "book",
           "title": "Smart Custody Book",
           "url": "https://github.com/BlockchainCommons/SmartCustodyBook",
           "notes": "Open reference material for long-term custody design and recovery planning."
@@ -2592,6 +2630,12 @@
           "title": "Bitcoin Developer Guide: Transactions",
           "url": "https://developer.bitcoin.org/devguide/transactions.html",
           "notes": "Technical context for integer-denominated transaction amounts."
+        },
+        {
+          "type": "tool",
+          "title": "Meridian 2140 BTC and satoshi converter",
+          "url": "https://meridian2140.org/tools/bitcoin-converter",
+          "notes": "Try 0.00001 BTC and check that it equals 1,000 sats. Then enter 1 sat and count the decimal places in BTC."
         }
       ],
       "estimatedTime": "20m",
@@ -3115,9 +3159,9 @@
         },
         {
           "type": "article",
-          "title": "What Is Hyperinflation? (St. Louis Fed)",
-          "url": "https://www.stlouisfed.org/open-vault/2022/july/what-is-hyperinflation",
-          "notes": "Policy-oriented overview with historical examples and definitions."
+          "title": "Money and Inflation: A Functional Relationship (St. Louis Fed)",
+          "url": "https://www.stlouisfed.org/publications/page-one-economics/2013/03/01/money-and-inflation-a-functional-relationship",
+          "notes": "The Zimbabwe case shows how rapid price increases can undermine everyday use of a currency."
         },
         {
           "type": "book",
@@ -4262,7 +4306,7 @@
     {
       "id": "extension.cross-chain-bridges",
       "title": "Cross-Chain Bridges",
-      "description": "Cross-chain bridges move or represent assets between Bitcoin and other networks using custodians, federations, multisig committees, light-client proofs, or cryptographic verification. Their security depends on the bridge mechanism rather than Bitcoin alone.",
+      "description": "Cross-chain bridges move or represent assets between Bitcoin and other networks using custodians, federations, multisig committees, light-client proofs, or cryptographic verification. Each design adds its own trust assumptions. Suppose an Ethereum deposit is final and a swap service says “completed” but gives no Bitcoin transaction ID. What can you verify? The deposit proves only the source step. To verify native BTC delivery, find the Bitcoin transaction, match the output script and amount to the intended payment, and check its confirmations. A wrapped token balance on another chain cannot prove BTC delivery.",
       "category": "Extension Systems",
       "prerequisites": [
         "extension.sidechains"
@@ -5860,6 +5904,7 @@
       "description": "Bitcoin key security depends on the hardness of solving discrete logarithms on elliptic curves. This hardness assumption is the core one-way property behind public keys.",
       "category": "Security",
       "prerequisites": [
+        "fundamentals.one-way-functions",
         "fundamentals.finite-fields",
         "fundamentals.modular-exponentiation"
       ],
@@ -6111,10 +6156,12 @@
     },
     {
       "id": "fundamentals.hash-functions",
-      "title": "Hash Functions",
+      "title": "Cryptographic Hash Functions",
       "description": "Hash functions deterministically compress arbitrary inputs into fixed-size digests. Bitcoin relies on preimage, second-preimage, and collision resistance for identifiers, commitments, and proof-of-work.",
       "category": "Security",
-      "prerequisites": [],
+      "prerequisites": [
+        "fundamentals.one-way-functions"
+      ],
       "resources": [
         {
           "type": "book",
@@ -6510,6 +6557,36 @@
       ],
       "aliases": [
         "neutral rules"
+      ]
+    },
+    {
+      "id": "fundamentals.one-way-functions",
+      "title": "One-Way Functions",
+      "description": "Functions that are efficient to evaluate but computationally hard to invert on typical outputs. Hash preimage resistance and discrete-logarithm hardness are distinct examples of this shared cryptographic idea; neither problem is a prerequisite for the other.",
+      "category": "Security",
+      "prerequisites": [],
+      "resources": [
+        {
+          "type": "article",
+          "title": "NIST: Cryptographic Hash Function",
+          "url": "https://csrc.nist.gov/glossary/term/cryptographic_hash_function",
+          "notes": "Defines the one-way property as preimage resistance and distinguishes it from collision resistance."
+        },
+        {
+          "type": "article",
+          "title": "Mastering Bitcoin: Public Key Cryptography",
+          "url": "https://github.com/bitcoinbook/bitcoinbook/blob/develop/ch04_keys.adoc",
+          "notes": "Explains easy forward evaluation and hard inversion for elliptic-curve public keys."
+        }
+      ],
+      "estimatedTime": "25m",
+      "tags": [
+        "cryptography",
+        "one-way functions"
+      ],
+      "aliases": [
+        "one-way function",
+        "hard-to-invert functions"
       ]
     },
     {
@@ -7301,7 +7378,8 @@
       "category": "History & Governance",
       "prerequisites": [
         "protocol.softfork-hardfork",
-        "history.early-bitcoin"
+        "history.early-bitcoin",
+        "history.social-consensus-technology"
       ],
       "resources": [
         {
@@ -8018,8 +8096,7 @@
       "description": "Bitcoin works through social consensus around rule enforcement, not just code execution. Like contracts, the social layer determines legitimacy when disputes or edge cases appear.",
       "category": "History & Governance",
       "prerequisites": [
-        "economics.schelling-points",
-        "history.block-size-war"
+        "economics.schelling-points"
       ],
       "resources": [
         {

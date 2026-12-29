@@ -823,6 +823,9 @@ function renderDetails(state: AppState, root: HTMLElement) {
         state,
         dependents.map((candidate) => candidate.id),
       )}</div>
+      ${node.related?.length
+        ? `<div class="meta"><strong>Related topics:</strong> ${renderNodeReferences(state, node.related)}</div>`
+        : ""}
     </div>
 
     ${renderGapDisclosure(state, node.id, gaps)}
