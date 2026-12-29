@@ -348,7 +348,7 @@ Protocol & Consensus (95 concepts)
 - What Is a Protocol?: A protocol is a shared rule set that independent participants follow to coordinate behavior without central control. Bitcoin works as a monetary protocol because nodes enforce rules the same way.
 - X-Only Public Keys: X-only public keys encode only the x coordinate of a secp256k1 point and restrict valid keys to one y-coordinate parity choice. Taproot and Schnorr use this 32-byte form to simplify key handling and reduce witness size.
 
-Security (62 concepts)
+Security (63 concepts)
 - Address Reuse: How reuse harms financial privacy and graph analysis resistance.
 - Adversarial Thinking: Adversarial thinking models how rational and irrational attackers can exploit protocol and implementation edges. It is essential for reviewing Bitcoin changes before deployment.
 - AML/KYC and Sanctions Tradeoffs: Compliance controls can reduce some abuse vectors while increasing surveillance and exclusion risks. The tradeoff analysis should separate legal requirements, policy goals, and technical limits.
@@ -365,6 +365,7 @@ Security (62 concepts)
 - Commitment Schemes: Commitment schemes let someone bind to a value now and reveal it later. Bitcoin and adjacent cryptographic systems use commitments to anchor later verification without exposing all underlying data upfront.
 - Common-Input Ownership Heuristic: Heuristic that clusters addresses by assuming inputs in one transaction are controlled by the same entity.
 - Cryptographic Entropy: Entropy measures how unpredictable a secret or random value is to an attacker. Cryptographic security depends on the entropy actually present in key material, not on whether its output merely looks random.
+- Cryptographic Hash Functions: Hash functions deterministically compress arbitrary inputs into fixed-size digests. Bitcoin relies on preimage, second-preimage, and collision resistance for identifiers, commitments, and proof-of-work.
 - Cyclic Groups: Cyclic groups model repeated application of an operation from a generator and are the algebraic setting for many Bitcoin cryptographic constructions. They define why private scalars can map to public points in a structured way.
 - Dandelion Transaction Propagation: Dandelion-style relay separates diffusion phases to reduce origin-linkability. It is a network-level privacy strategy with deployment and adversarial-model tradeoffs.
 - Diffie-Hellman Key Exchange: Diffie-Hellman lets two parties derive a shared secret over a public channel using group exponentiation. In Bitcoin systems, elliptic-curve variants appear in encrypted transport and protocol design patterns.
@@ -378,7 +379,6 @@ Security (62 concepts)
 - Fermat's Little Theorem: Fermat's little theorem is used to reason about inverses in prime fields used by Bitcoin cryptography. It helps explain why modular inversion works for non-zero elements.
 - Finite Fields: Finite fields define the arithmetic space where Bitcoin elliptic-curve operations occur. Prime-field constraints make key operations deterministic and secure.
 - Fungibility: Fungibility means each unit is equally acceptable regardless of its transaction history. Weak fungibility raises censorship and surveillance risk even when base-layer ownership remains valid.
-- Hash Functions: Hash functions deterministically compress arbitrary inputs into fixed-size digests. Bitcoin relies on preimage, second-preimage, and collision resistance for identifiers, commitments, and proof-of-work.
 - Interactive Proofs: Interactive proofs model verification as a dialogue between a prover and a verifier. They matter because many zero-knowledge protocols start from this challenge-response structure before later non-interactive variants compress the interaction.
 - KYC and Privacy Tradeoffs: Identity linkage risks and mitigation strategies.
 - Lamport Signatures: Lamport signatures are one-time digital signatures built only from hash functions. They trade large keys and single-use semantics for simple security assumptions, which is why they remain a useful starting point for understanding hash-based and post-quantum signature families.
@@ -388,6 +388,7 @@ Security (62 concepts)
 - Modular Inverse: Modular inversion is required in Bitcoin signature equations for both key and nonce terms. Understanding inversion clarifies why bad nonce handling can leak private keys.
 - Network Privacy (Tor): Reducing IP-level linkage when interacting with Bitcoin nodes.
 - Nonce Reuse Attack: Reusing the same Schnorr nonce across different signatures lets observers solve for the signer private key from public signature data. It is a narrow signing failure mode that explains why nonce generation hygiene matters in wallets and multisig protocols.
+- One-Way Functions: Functions that are efficient to evaluate but computationally hard to invert on typical outputs. Hash preimage resistance and discrete-logarithm hardness are distinct examples of this shared cryptographic idea; neither problem is a prerequisite for the other.
 - OP_VAULT Proposal: OP_VAULT proposes native covenant support for delayed recovery and theft mitigation flows. It is designed to make vault policies safer and simpler to deploy.
 - PayJoin (P2EP): Interactive transaction protocol that breaks common-input ownership heuristics.
 - Protocol Neutrality: Protocol neutrality means consensus and relay rules should avoid embedding special treatment for particular users or outcomes. Neutral rule design is a core part of Bitcoin’s credible fairness.
