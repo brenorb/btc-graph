@@ -6,10 +6,10 @@
     "dev": "vite",
     "build:data": "node scripts/build-graph.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "build": "npm run build:data && npm run build:site",
+    "build": "npm run build:data && npm run build:site --",
     "build:site": "vite build",
     "preview": "vite preview",
-    "test": "npm run build:data && npm run test:unit",
+    "test": "npm run build:data && npm run test:unit --",
     "test:unit": "vitest run",
     "test:watch": "vitest"
   },
