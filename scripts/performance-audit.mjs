@@ -58,7 +58,7 @@ async function buildVariant(name, instrument = false) {
       }
     },
   }] });
-  return { name, chunks, pre_minification_rendered_bytes_by_group: composition, outDir };
+  return { outDir, measurement: { name, chunks, pre_minification_rendered_bytes_by_group: composition } };
 }
 
 try {
@@ -72,8 +72,7 @@ try {
     builds: [], runtime: [],
   };
   for (const name of ['baseline', 'lazy-trial', 'vendor-split']) {
-    const built = await buildVariant(name);
-    const { outDir, ...measurement } = built;
+    const { measurement } = await buildVariant(name);
     result.builds.push(measurement);
   }
   if (browserRequested) {
@@ -111,10 +110,10 @@ try {
               return route.fallback();
             });
             await page.goto(`http://127.0.0.1:${server.address().port}/`, { waitUntil: 'domcontentloaded' });
-            await page.waitForFunction(() => window.__audit?.cy, null, { timeout: 120000 });
+            await page.waitForFunction(() => globalThis.__audit?.cy, null, { timeout: 120000 });
             const measurement = await page.evaluate(async () => {
-              const audit = window.__audit;
-              const nextFrame = () => new Promise(done => requestAnimationFrame(done));
+              const audit = globalThis.__audit;
+              const nextFrame = () => new Promise(done => globalThis.requestAnimationFrame(done));
               const start = performance.now(); await nextFrame(); await nextFrame();
               const settle_ms = performance.now() - start;
               // Warm up the renderer and exclude entrance-animation frames.
